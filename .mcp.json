@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "we-mcp": {
+      "command": "node",
+      "args": ["./we_mcp/build/index.js"]
+    }
+  }
+}

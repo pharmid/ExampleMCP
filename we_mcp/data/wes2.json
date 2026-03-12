@@ -1,0 +1,78 @@
+[
+    {
+        "id": "0a5f52cf-f0ee-4f35-af5b-bf470434860d",
+        "acquiredAt": "2025-10-23T01:00:49.859Z",
+        "deviceName": "Orca Test One",
+        "deviceSerial": "W3001WXYZZZ",
+        "providerName": "Provider Hedani",
+        "disposedByName": "Jane Doe, RN",
+        "witnessName": "Ron Doe",
+        "formularyLabel": "Fentanyl 10 mcg/mL",
+        "reportedWasteAmountMl": 1,
+        "result": "Inconclusive",
+        "failReason": "Contamination",
+        "severityLevelLabel": "Moderate",
+        "witnessAttested": true,
+        "operatorComments": "I just wanted to add a comment.",
+        "jsonInputTags": {
+            "Location": "OR1"
+        }
+    },
+    {
+        "id": "1b6e73de-a1ff-5g46-bg6c-cg581545971e",
+        "acquiredAt": "2025-10-23T02:15:00.000Z",
+        "deviceName": "Orca Test Two",
+        "deviceSerial": "W3002ABCDEF",
+        "providerName": "Provider Smith",
+        "disposedByName": "Alice Brown, RN",
+        "witnessName": "Bob Lee",
+        "formularyLabel": "Morphine 5 mg/mL",
+        "reportedWasteAmountMl": 2,
+        "result": "Pass",
+        "failReason": null,
+        "severityLevelLabel": "Low",
+        "witnessAttested": true,
+        "operatorComments": "",
+        "jsonInputTags": {
+            "Location": "ICU2"
+        }
+    },
+    {
+        "id": "2c7f84ef-b2gg-6h57-ch7d-dh692656082f",
+        "acquiredAt": "2025-10-23T03:30:00.000Z",
+        "deviceName": "Orca Test One",
+        "deviceSerial": "W3001WXYZZZ",
+        "providerName": "Provider Nguyen",
+        "disposedByName": "Carol White, RN",
+        "witnessName": "Dave Green",
+        "formularyLabel": "Hydromorphone 2 mg/mL",
+        "reportedWasteAmountMl": 0.5,
+        "result": "Fail",
+        "failReason": "Volume Mismatch",
+        "severityLevelLabel": "High",
+        "witnessAttested": false,
+        "operatorComments": "Witness was unavailable.",
+        "jsonInputTags": {
+            "Location": "OR3"
+        }
+    },
+    {
+        "id": "3d8g95fg-c3hh-7i68-di8e-ei703767193g",
+        "acquiredAt": "2025-10-23T04:45:00.000Z",
+        "deviceName": "Orca Test Three",
+        "deviceSerial": "W3003GHIJKL",
+        "providerName": "Provider Patel",
+        "disposedByName": "Eve Black, RN",
+        "witnessName": "Frank Gray",
+        "formularyLabel": "Fentanyl 10 mcg/mL",
+        "reportedWasteAmountMl": 1.5,
+        "result": "Pass",
+        "failReason": null,
+        "severityLevelLabel": "Low",
+        "witnessAttested": true,
+        "operatorComments": "",
+        "jsonInputTags": {
+            "Location": "OR1"
+        }
+    }
+]
