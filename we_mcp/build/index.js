@@ -30,6 +30,41 @@ server.registerTool("list_record_ids", {
     }
     return { content: [{ type: "text", text: lines.join("\n") }] };
 });
+server.registerTool("get_record_schema", {
+    description: "Returns the schema of records in the data directory, listing each field name and its value type. Merges fields across all records and files to produce a complete schema.",
+    inputSchema: {},
+}, async () => {
+    const files = (await readdir(DATA_DIR)).filter((f) => f.endsWith(".json"));
+    if (files.length === 0) {
+        return { content: [{ type: "text", text: "No JSON files found in data directory." }] };
+    }
+    const schema = {};
+    function getType(value) {
+        if (value === null)
+            return "null";
+        if (Array.isArray(value))
+            return "array";
+        if (typeof value === "object")
+            return "object";
+        return typeof value;
+    }
+    for (const file of files) {
+        const raw = await readFile(join(DATA_DIR, file), "utf-8");
+        const parsed = JSON.parse(raw);
+        const records = Array.isArray(parsed) ? parsed : [parsed];
+        for (const record of records) {
+            if (record && typeof record === "object" && !Array.isArray(record)) {
+                for (const [key, value] of Object.entries(record)) {
+                    if (!schema[key])
+                        schema[key] = new Set();
+                    schema[key].add(getType(value));
+                }
+            }
+        }
+    }
+    const lines = Object.entries(schema).map(([field, types]) => `  ${field}: ${[...types].join(" | ")}`);
+    return { content: [{ type: "text", text: `Schema:\n${lines.join("\n")}` }] };
+});
 async function main() {
     const transport = new StdioServerTransport();
     await server.connect(transport);
